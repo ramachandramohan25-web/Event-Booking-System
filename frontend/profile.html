@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | EventEase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">EventEase</h1>
+
+        <div class="nav-links">
+            <a href="events.html">Events</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="organiser.html">Create Event</a>
+            <details class="profile-menu">
+                <summary class="profile-link" aria-label="Open profile menu" title="Profile and log out" aria-current="page">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                </svg>
+                </summary>
+                <div class="profile-dropdown">
+                    <a href="profile.html">Profile</a>
+                    <button type="button" onclick="logout()">Log Out</button>
+                </div>
+            </details>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+        <section class="dashboard-heading">
+            <div>
+                <h2>My Profile</h2>
+                <p>Your account information.</p>
+            </div>
+        </section>
+
+        <p id="message" class="message" role="status" aria-live="polite">Loading profile...</p>
+
+        <section id="profileCard" class="event-card profile-card" hidden>
+            <h3>Account Details</h3>
+            <dl class="profile-details">
+                <div><dt>Name</dt><dd id="profileName"></dd></div>
+                <div><dt>Email</dt><dd id="profileEmail"></dd></div>
+                <div><dt>Role</dt><dd id="profileRole"></dd></div>
+                <div><dt>Account status</dt><dd id="profileStatus"></dd></div>
+            </dl>
+        </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

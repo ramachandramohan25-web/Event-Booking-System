@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase - Create Event</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2 class="logo">EventEase</h2>
+
+        <div class="nav-links">
+            <a href="events.html">Events</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="organiser.html">Create Event</a>
+            <details class="profile-menu">
+                <summary class="profile-link" aria-label="Open profile menu" title="Profile and log out">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                </svg>
+                </summary>
+                <div class="profile-dropdown">
+                    <a href="profile.html">Profile</a>
+                    <button type="button" onclick="logout()">Log Out</button>
+                </div>
+            </details>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <div class="dashboard-heading">
+            <div>
+                <h2>Create New Event</h2>
+                <p>Organise an event and set its seat capacity.</p>
+            </div>
+        </div>
+
+        <!-- Display only for organisers -->
+        <div id="eventFormSection" hidden>
+
+            <div class="auth-container">
+                <div class="auth-card">
+
+                    <form id="eventForm">
+
+                        <div class="form-group">
+                            <label for="name">Event Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter event name"
+                                minlength="3"
+                                maxlength="150"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Event Description</label>
+                            <textarea
+                                id="description"
+                                placeholder="Enter event description"
+                                maxlength="500"
+                                rows="4"
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="capacity">Total Seat Capacity</label>
+                            <input
+                                type="number"
+                                id="capacity"
+                                placeholder="Enter total seats"
+                                min="1"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="primary-btn">
+                            Create Event
+                        </button>
+
+                        <p id="message" class="message"></p>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Display only for customers -->
+        <div id="accessDenied" class="event-card" hidden>
+
+            <h3>Access Restricted</h3>
+
+            <p>
+                Only organisers can create events.
+                Please log in with an organiser account
+                to access this feature.
+            </p>
+
+        </div>
+
+        <section id="organiserEventsSection" hidden>
+            <div class="dashboard-heading">
+                <div>
+                    <h2>My Events</h2>
+                    <p>Manage events you created.</p>
+                </div>
+            </div>
+            <p id="organiserEventsMessage" class="message" role="status" aria-live="polite"></p>
+            <div id="organiserEventsContainer" class="events-grid">
+                <p>Loading your events...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/organiser.js"></script>
+
+</body>
+</html>

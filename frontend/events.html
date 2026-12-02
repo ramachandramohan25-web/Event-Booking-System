@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events | EventEase</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1 class="logo">EventEase</h1>
+
+        <div class="nav-links">
+            <a href="events.html">Events</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="organiser.html">Create Event</a>
+            <details class="profile-menu">
+                <summary class="profile-link" aria-label="Open profile menu" title="Profile and log out">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                </svg>
+                </summary>
+                <div class="profile-dropdown">
+                    <a href="profile.html">Profile</a>
+                    <button type="button" onclick="logout()">Log Out</button>
+                </div>
+            </details>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <div>
+                <h2>Explore Events</h2>
+                <p>Find your next event and reserve your seats.</p>
+            </div>
+
+            <button onclick="loadEvents()" class="refresh-btn">
+                Refresh Availability
+            </button>
+        </section>
+
+        <p id="message" class="message"></p>
+
+        <section id="eventsContainer" class="events-grid">
+            <p>Loading events...</p>
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/events.js?v=event-delete-3"></script>
+
+</body>
+</html>

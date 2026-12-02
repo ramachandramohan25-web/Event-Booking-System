@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEase - My Bookings</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2 class="logo">EventEase</h2>
+
+        <div class="nav-links">
+            <a href="events.html">Events</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="organiser.html">Create Event</a>
+            <details class="profile-menu">
+                <summary class="profile-link" aria-label="Open profile menu" title="Profile and log out">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                </svg>
+                </summary>
+                <div class="profile-dropdown">
+                    <a href="profile.html">Profile</a>
+                    <button type="button" onclick="logout()">Log Out</button>
+                </div>
+            </details>
+        </div>
+    </nav>
+
+    <!-- My Bookings Dashboard -->
+    <main class="dashboard-container">
+
+        <div class="dashboard-heading">
+            <div>
+                <h2>My Bookings</h2>
+                <p>View and manage your seat holds and bookings.</p>
+            </div>
+
+            <button class="refresh-btn" onclick="loadMyBookings()">
+                Refresh
+            </button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <section>
+            <h3>My Active Holds</h3>
+            <div id="holdsContainer" class="events-grid">
+                <p>Loading your holds...</p>
+            </div>
+        </section>
+
+        <section style="margin-top: 30px;">
+            <h3>My Confirmed Bookings</h3>
+            <div id="bookingsContainer" class="events-grid">
+                <p>Loading your bookings...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/bookings.js?v=event-names-1"></script>
+
+</body>
+</html>
