@@ -21,7 +21,7 @@ services:
 
 databases:
   - name: eventease-db
-    plan: 0.1c-256mb
+    plan: free
     region: singapore
     databaseName: eventease
     user: eventease
